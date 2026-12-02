@@ -2,7 +2,7 @@
 
 ## Organização do monorepo
 
-- `frontend/` abrigará a aplicação Angular e TypeScript, com o código em `src/`, o manifesto npm e o lockfile.
+- `frontend/` contém a aplicação Angular e TypeScript, com o código em `src/`, o manifesto npm e o lockfile. Consulte o [README do frontend](../frontend/README.md) para executar as verificações locais.
 - `backend/` abrigará a API REST em Java e Spring Boot, com o wrapper da ferramenta de build escolhida.
 - `infrastructure/` reunirá o Docker Compose e os exemplos de configuração para o ambiente de desenvolvimento.
 - `docs/` reúne os requisitos, as convenções e as decisões técnicas do projeto.
