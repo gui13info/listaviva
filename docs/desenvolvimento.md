@@ -8,6 +8,7 @@
 - `docs/` reúne os requisitos, as convenções e as decisões técnicas do projeto.
 - As futuras migrações Flyway ficarão em `backend/src/main/resources/db/migration/`, junto da aplicação que depende do esquema.
 - `.agents/` fica previsto para agentes, skills e workflows de apoio ao desenvolvimento.
+- O revisor do projeto está em [`.codex/agents/listaviva_reviewer.toml`](../.codex/agents/listaviva_reviewer.toml), diretório de descoberta de agentes do Codex.
 
 ## Arquitetura do backend
 
@@ -62,3 +63,5 @@ Alterar uma senha no `.env` não atualiza o catálogo de um volume existente. Pa
 3. Abra o PR com `main` como base. Todo PR exige revisão humana antes do merge.
 4. Agentes de IA podem implementar, verificar e abrir PRs dentro do escopo aprovado. Agentes de IA não podem dar a aprovação definitiva nem realizar merges em `main`.
 5. Somente Guilherme, responsável pelo projeto, pode decidir e executar o merge em `main`.
+
+O [fluxo de revisão por agente](../AGENTS.md) orienta quem prepara o PR. Para solicitar outra análise no Codex, peça: “Delegue a revisão do PR ao `listaviva_reviewer` e apresente os achados para minha decisão”. O parecer identifica o commit analisado para que você possa conferir se está revisando a mesma versão.

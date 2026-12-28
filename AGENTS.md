@@ -1,0 +1,7 @@
+# Revisão de Pull Requests
+
+Siga o [guia de desenvolvimento](docs/desenvolvimento.md) e trabalhe em branch própria a partir de `origin/main`.
+
+Antes de entregar um PR a Guilherme, delegue a revisão do diff ao subagente `listaviva_reviewer`. Forneça o escopo autorizado, os critérios de aceite, os SHAs atuais da base e da ponta do PR e os resultados das verificações. Se o cliente não carregar o agente por nome, delegue a uma sessão independente com as [instruções do revisor](.codex/agents/listaviva_reviewer.toml). Se a delegação estiver indisponível, sinalize que a revisão independente está pendente.
+
+Apresente a Guilherme o parecer, o SHA revisado e os achados em aberto. Se houver alterações na ponta ou na base antes da entrega, atualize as referências e solicite nova análise. Somente Guilherme aprova e realiza o merge.
