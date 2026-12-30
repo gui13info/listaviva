@@ -1,5 +1,254 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f7f8f3;
+  color: #183c32;
+  --green: #175946;
+}
 main {
-  max-width: 64rem;
-  margin-inline: auto;
-  padding: 2rem 1rem;
+  max-width: 70rem;
+  margin: auto;
+  padding: 1.6rem 4vw 4rem;
+  overflow-wrap: anywhere;
+}
+header,
+.banner,
+.title,
+li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+h1,
+h2 {
+  letter-spacing: -0.04em;
+}
+h1 {
+  font-size: 1.65rem;
+}
+.banner,
+.title,
+li {
+  justify-content: space-between;
+}
+.banner {
+  margin: 1.6rem 0;
+  padding: 0 4%;
+  border-radius: 1.5rem;
+  background: #dceedd;
+  overflow: hidden;
+}
+.banner h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+.banner svg {
+  align-self: end;
+}
+p {
+  margin-top: 0.6rem;
+  line-height: 1.5;
+  color: #476557;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 18rem minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+section,
+aside {
+  padding: clamp(1rem, 2vw, 1.6rem);
+  background: white;
+  border: 1px solid #dce4da;
+  border-radius: 1.25rem;
+  box-shadow: 0 5px 12px #2d493608;
+  min-width: 0;
+}
+label {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+aside label {
+  font-size: 1.1rem;
+}
+input,
+select,
+button {
+  box-sizing: border-box;
+  min-height: 3rem;
+  border-radius: 0.7rem;
+  padding: 0.65rem 0.8rem;
+  font: inherit;
+  font-size: 1rem;
+}
+input,
+select {
+  margin-top: 0.45rem;
+  width: 100%;
+  font-weight: 400;
+  color: inherit;
+  background: white;
+  border: 1px solid #9cac9e;
+}
+button {
+  cursor: pointer;
+  background: var(--green);
+  border: 0;
+  color: white;
+  font-weight: 650;
+}
+aside button {
+  width: 100%;
+  margin-top: 0.9rem;
+  color: var(--green);
+  background: #e1f1e3;
+}
+button:hover:enabled {
+  background: #103f30;
+  color: white;
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+:focus-visible {
+  outline: 3px solid #995000;
+  outline-offset: 3px;
+}
+hr {
+  border: 0;
+  border-top: 1px solid #dce4da;
+  margin: 1.6rem 0;
+}
+.title span,
+strong {
+  border-radius: 1rem;
+  background: #eaf6d1;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.9rem;
+}
+.title span {
+  flex: none;
+}
+.item {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.7rem;
+  align-items: end;
+  grid-template-columns: minmax(8rem, 2fr) minmax(7rem, 1fr) minmax(6rem, 1fr) auto;
+}
+[role='alert'] {
+  color: #a42d1d;
+  grid-column: 1/-1;
+  margin-bottom: 0.6rem;
+}
+[role='status'] {
+  margin-bottom: 1rem;
+  color: var(--green);
+}
+p:empty {
+  display: none;
+}
+ul {
+  padding: 0;
+  margin-top: 1.5rem;
+}
+li {
+  border-top: 1px solid #e4ebe4;
+  flex-wrap: wrap;
+  padding: 1rem 0;
+  font-weight: 550;
+}
+li span {
+  flex: 1;
+}
+.actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+li button,
+dialog button:first-child {
+  background: #edf4ed;
+  color: var(--green);
+}
+.danger {
+  background: #faeae4;
+  color: #952b1b;
+}
+.danger:hover:enabled {
+  background: #952b1b;
+}
+dialog {
+  border: 0;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  width: min(23rem, 75vw);
+  color: inherit;
+}
+dialog::backdrop {
+  background: #12352980;
+}
+dialog label,
+dialog .actions {
+  margin-top: 1rem;
+}
+dialog .danger {
+  background: #952b1b;
+  color: white;
+}
+strong {
+  max-width: 48%;
+  flex-shrink: 0;
+  background: #eef3ef;
+}
+.empty {
+  display: block;
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: #476557;
+  font-weight: 400;
+}
+@media (max-width: 66rem) {
+  .item {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .item label:first-child,
+  .item button {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 48rem) {
+  li .actions {
+    width: 100%;
+  }
+  .workspace {
+    grid-template-columns: 100%;
+  }
+  .banner {
+    padding: 1.3rem 1rem;
+    position: relative;
+  }
+  .banner svg {
+    width: 6rem;
+    position: absolute;
+    bottom: 0;
+    right: -1rem;
+  }
+  .banner h2 {
+    font-size: 1.65rem;
+  }
+  hr {
+    margin: 1rem 0;
+  }
+  .title h2 {
+    font-size: 1.3rem;
+  }
 }
