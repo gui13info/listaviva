@@ -8,6 +8,7 @@
 - `docs/` reúne os requisitos, as convenções e as decisões técnicas do projeto.
 - As futuras migrações Flyway ficarão em `backend/src/main/resources/db/migration/`, junto da aplicação que depende do esquema.
 - O agente [`listaviva_angular`](../.codex/agents/listaviva_angular.toml) usa as skills de [implementação de telas](../.agents/skills/listaviva-angular-ui/SKILL.md) e [validação do frontend](../.agents/skills/listaviva-angular-validation/SKILL.md).
+- O agente [`listaviva_java`](../.codex/agents/listaviva_java.toml) usa as skills de [casos de uso e API REST](../.agents/skills/listaviva-java-api/SKILL.md) e [persistência e testes com PostgreSQL](../.agents/skills/listaviva-java-postgres/SKILL.md).
 - O agente [`listaviva_reviewer`](../.codex/agents/listaviva_reviewer.toml) faz a revisão independente do diff do PR.
 
 ## Arquitetura do backend
