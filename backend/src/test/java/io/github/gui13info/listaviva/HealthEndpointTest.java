@@ -12,13 +12,17 @@ import java.util.UUID;
 
 import com.jayway.jsonpath.JsonPath;
 import org.flywaydb.core.Flyway;
+import org.junit.jupiter.api.MethodOrderer;
+import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestMethodOrder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.context.TestPropertySource;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
@@ -27,8 +31,13 @@ import org.testcontainers.utility.MountableFile;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Testcontainers
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties =
-        "spring.flyway.locations=classpath:db/migration,classpath:db/test-migration")
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+@TestPropertySource("classpath:application.properties")
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
+        "spring.flyway.locations=classpath:db/migration,classpath:db/test-migration",
+        "spring.datasource.hikari.connection-timeout=3000",
+        "spring.datasource.hikari.validation-timeout=1500"
+})
 class HealthEndpointTest {
     private static final String APP_PASSWORD = UUID.randomUUID().toString();
     private static final String MIGRATOR_PASSWORD = UUID.randomUUID().toString();
@@ -50,10 +59,7 @@ class HealthEndpointTest {
     @DynamicPropertySource
     static void configureDatabase(DynamicPropertyRegistry properties) {
         properties.add("spring.datasource.url", postgres::getJdbcUrl);
-        properties.add("spring.datasource.username", () -> "listaviva_app");
         properties.add("spring.datasource.password", () -> APP_PASSWORD);
-        properties.add("spring.flyway.url", postgres::getJdbcUrl);
-        properties.add("spring.flyway.user", () -> "listaviva_migrator");
         properties.add("spring.flyway.password", () -> MIGRATOR_PASSWORD);
     }
 
@@ -91,6 +97,18 @@ class HealthEndpointTest {
     @Test
     void keepsEnvironmentEndpointUnexposed() throws Exception {
         assertThat(get("/actuator/env").statusCode()).isEqualTo(404);
+    }
+
+    @Test
+    @Order(Integer.MAX_VALUE) // Este cenário encerra o banco compartilhado pela classe.
+    void reportsDownWhenPostgresStops() throws Exception {
+        assertThat(get("/actuator/health").statusCode()).isEqualTo(200);
+        postgres.stop();
+
+        var response = get("/actuator/health");
+        assertThat(response.statusCode()).isEqualTo(503);
+        Map<String, Object> health = JsonPath.parse(response.body()).read("$");
+        assertThat(health).containsEntry("status", "DOWN").doesNotContainKeys("components", "details");
     }
 
     private HttpResponse<String> get(String path) throws IOException, InterruptedException {
