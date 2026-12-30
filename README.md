@@ -16,11 +16,11 @@ O uso de inteligência artificial é restrito ao apoio ao desenvolvimento do pro
 ## Estrutura atual
 
 - `frontend/` contém o workspace Angular. Consulte o [README do frontend](frontend/README.md) para executar e validar a aplicação.
-- `backend/` contém a fundação da API Spring Boot. Consulte o [README do backend](backend/README.md) para iniciar a aplicação e verificar o endpoint de saúde.
+- `backend/` contém a API Spring Boot de listas e itens. Consulte o [README do backend](backend/README.md) para o contrato HTTP e a execução local.
 - `infrastructure/` contém o PostgreSQL para desenvolvimento local. Consulte o [guia de execução do banco](docs/desenvolvimento.md#postgresql-local).
 - `docs/` reúne a documentação do projeto. Consulte o [guia de desenvolvimento](docs/desenvolvimento.md) para conhecer as convenções e o fluxo de revisão.
 - `.codex/agents/` contém os agentes de desenvolvimento e revisão. As skills do frontend ficam em `.agents/skills/`.
 
-## Organização futura
+## Banco de dados
 
-As migrações de esquema serão versionadas com o backend.
+As [migrações Flyway](backend/src/main/resources/db/migration/) são versionadas com a aplicação e executadas na inicialização.
