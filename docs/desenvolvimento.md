@@ -6,7 +6,7 @@
 - `backend/` contém a fundação da API REST em Java e Spring Boot. Consulte o [README do backend](../backend/README.md) para executar a aplicação e os testes com Maven Wrapper.
 - `infrastructure/` contém o Docker Compose, o exemplo de configuração local e o script de inicialização do PostgreSQL.
 - `docs/` reúne os requisitos, as convenções e as decisões técnicas do projeto.
-- As futuras migrações Flyway ficarão em `backend/src/main/resources/db/migration/`, junto da aplicação que depende do esquema.
+- As migrações Flyway ficam em `backend/src/main/resources/db/migration/`, junto da aplicação que depende do esquema.
 - O agente [`listaviva_angular`](../.codex/agents/listaviva_angular.toml) usa as skills de [implementação de telas](../.agents/skills/listaviva-angular-ui/SKILL.md) e [validação do frontend](../.agents/skills/listaviva-angular-validation/SKILL.md).
 - O agente [`listaviva_reviewer`](../.codex/agents/listaviva_reviewer.toml) faz a revisão independente do diff do PR.
 
